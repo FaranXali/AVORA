@@ -114,11 +114,12 @@ model Campaign {
   id            String         @id @default(cuid())
   name          String
   slug          String         @unique
-  description   String?
-  platform      ContentChannel
-  status        CampaignStatus @default(DRAFT)
-  objective     String?
-  budgetPlanned Decimal        @db.Decimal(12, 2)
+  description    String?
+  platform       ContentChannel
+  status         CampaignStatus @default(DRAFT)
+  objective      String?
+  targetAudience String?
+  budgetPlanned  Decimal        @db.Decimal(12, 2)
   startDate     DateTime?
   endDate       DateTime?
   ownerId       String

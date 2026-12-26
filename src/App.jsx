@@ -5,6 +5,7 @@ import { AppShell } from './components/layout/AppShell'
 import { LoginPage } from './pages/LoginPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { CampaignsPage } from './pages/CampaignsPage'
+import { CampaignDetailsPage } from './pages/CampaignDetailsPage'
 import { ContentCalendarPage } from './pages/ContentCalendarPage'
 import { AiStudioPage } from './pages/AiStudioPage'
 import { LeadsPage } from './pages/LeadsPage'
@@ -27,6 +28,7 @@ export default function App() {
         >
           <Route index element={<DashboardPage />} />
           <Route path="campaigns" element={<CampaignsPage />} />
+          <Route path="campaigns/:id" element={<CampaignDetailsPage />} />
           <Route path="calendar" element={<ContentCalendarPage />} />
           <Route path="ai-studio" element={<AiStudioPage />} />
           <Route path="leads" element={<LeadsPage />} />

@@ -19,6 +19,8 @@ export const env = {
   sessionSecret: process.env.SESSION_SECRET || '',
   sessionCookieName: process.env.SESSION_COOKIE_NAME || 'avora.sid',
   sessionMaxAgeMs: Number(process.env.SESSION_MAX_AGE_MS) || 7 * 24 * 60 * 60 * 1000,
+  openAiApiKey: process.env.OPENAI_API_KEY || '',
+  openAiModel: process.env.OPENAI_MODEL || 'gpt-4o-mini',
 }
 
 export function assertRequiredEnv() {

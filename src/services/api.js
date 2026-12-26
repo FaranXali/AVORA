@@ -72,3 +72,80 @@ export const usersApi = {
   },
   getById: (id) => request(`/users/${encodeURIComponent(id)}`),
 }
+
+function buildQuery(params = {}) {
+  const clean = new URLSearchParams()
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      clean.set(key, String(value))
+    }
+  })
+  const str = clean.toString()
+  return str ? `?${str}` : ''
+}
+
+export const campaignsApi = {
+  list: (params = {}) => request(`/campaigns${buildQuery(params)}`),
+  getById: (id) => request(`/campaigns/${encodeURIComponent(id)}`),
+  create: (payload) =>
+    request('/campaigns', {
+      method: 'POST',
+      body: payload,
+    }),
+  update: (id, payload) =>
+    request(`/campaigns/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: payload,
+    }),
+  updateStatus: (id, status) =>
+    request(`/campaigns/${encodeURIComponent(id)}/status`, {
+      method: 'PATCH',
+      body: { status },
+    }),
+  remove: (id) =>
+    request(`/campaigns/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+}
+
+export const postsApi = {
+  list: (params = {}) => request(`/posts${buildQuery(params)}`),
+  getById: (id) => request(`/posts/${encodeURIComponent(id)}`),
+  create: (payload) =>
+    request('/posts', {
+      method: 'POST',
+      body: payload,
+    }),
+  update: (id, payload) =>
+    request(`/posts/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: payload,
+    }),
+  remove: (id) =>
+    request(`/posts/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+  submitReview: (id) =>
+    request(`/posts/${encodeURIComponent(id)}/submit-review`, {
+      method: 'POST',
+    }),
+  approve: (id, comment = '') =>
+    request(`/posts/${encodeURIComponent(id)}/approve`, {
+      method: 'POST',
+      body: comment ? { comment } : {},
+    }),
+  reject: (id, comment) =>
+    request(`/posts/${encodeURIComponent(id)}/reject`, {
+      method: 'POST',
+      body: { comment },
+    }),
+}
+
+export const aiApi = {
+  generate: (payload) =>
+    request('/ai/generate', {
+      method: 'POST',
+      body: payload,
+    }),
+}
+
